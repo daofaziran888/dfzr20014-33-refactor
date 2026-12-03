@@ -1,6 +1,6 @@
-"""业务路由汇总：所有模块共用一套资源路由，由领域服务完成分派。"""
-from __future__ import annotations
-
+"""业务路由汇总：合同依据/结算出账专用路由先于通用资源路由注册。"""
+from app.routers import contract as contract_router
 from app.routers import resource
+from app.routers import settlement as settlement_router
 
-ROUTERS = [resource]
+ROUTERS = [contract_router, settlement_router, resource]
